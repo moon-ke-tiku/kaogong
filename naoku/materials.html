@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>材料档案 · 考点脑库</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314273F'/><circle cx='50' cy='50' r='13' fill='none' stroke='%230052FF' stroke-width='8'/></svg>">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="naoku.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="../index.html"><span class="brand-mark">行</span><span class="brand-text">行测真题库</span></a>
+  <nav class="nav-tabs">
+    <a href="../index.html">真题卷库</a>
+    <a href="index.html" class="on">考点脑库</a>
+  </nav>
+</header>
+
+<main>
+  <div class="nk-crumb"><a href="index.html">考点脑库</a><i>/</i><b>材料档案</b></div>
+  <div class="nk-cat-head">
+    <h2>资料分析 · 大材料档案</h2>
+    <span id="cnt"></span>
+  </div>
+  <div class="nk-matsearch">
+    <input id="mq" type="search" placeholder="筛选材料主题…" autocomplete="off">
+  </div>
+  <div class="nk-matlist" id="list"></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let all = [];
+fetch("api/materials.json").then(r => r.json()).then(rows => {
+  all = rows;
+  $("#cnt").textContent = rows.length + " 份材料";
+  draw(rows);
+});
+function draw(rows) {
+  $("#list").innerHTML = rows.map(m =>
+    `<a class="nk-mat" href="note.html?id=${m.i}">
+       <span class="nk-mat-dot"></span>
+       <span class="nk-mat-t">${esc(m.t)}</span>
+       <span class="nk-mat-a">→</span>
+     </a>`).join("") || '<div class="empty">没有匹配的材料</div>';
+}
+$("#mq").addEventListener("input", e => {
+  const q = e.target.value.trim();
+  draw(q ? all.filter(m => m.t.includes(q)) : all);
+});
+</script>
+</body>
+</html>

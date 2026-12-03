@@ -1,0 +1,231 @@
+/* ========== 考点脑库 ========== 复用 app.css 的变量与基础组件 */
+[hidden]{display:none!important}
+
+.nav-tabs{display:flex;gap:4px;margin-left:18px}
+.nav-tabs a{
+  padding:7px 14px;border-radius:9px;font-size:13.5px;color:var(--sub);
+  transition:background .16s,color .16s;
+}
+.nav-tabs a:hover{background:#EEF2F9;color:var(--fg)}
+.nav-tabs a.on{background:var(--accent);color:#fff;font-weight:600}
+.nav-actions{margin-left:auto;display:flex;gap:8px}
+
+/* ---------- 首页 ---------- */
+.nk-hero .hero-sub{max-width:46em}
+.nk-hero .hero-stats .stat{padding:20px clamp(16px,3.2vw,38px)}
+
+.nk-mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px 0 20px}
+.nk-mod{
+  display:block;padding:26px;border-radius:var(--radius);
+  background:linear-gradient(150deg,#0F1B2D,#16283F 60%,#1B3352);
+  color:#fff;box-shadow:var(--sh-md);transition:transform .24s var(--ease),box-shadow .24s;
+  animation:rise .5s var(--ease) both;
+}
+.nk-mod:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.nk-mod-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.nk-mod-k{font-size:12px;color:#8FB2FF;letter-spacing:.14em;font-weight:600}
+.nk-mod-arr{color:#8FB2FF;font-size:16px;transition:transform .24s var(--ease)}
+.nk-mod:hover .nk-mod-arr{transform:translate(3px,-3px)}
+.nk-mod h3{margin:0 0 12px;font-size:22px;letter-spacing:-.01em}
+.nk-mod-meta{display:flex;gap:18px;font-size:12.5px;color:#9DB4D6}
+.nk-mod-meta b{color:#fff;font-weight:650;font-variant-numeric:tabular-nums}
+
+.nk-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:70px}
+.nk-extra-card{
+  display:flex;flex-direction:column;gap:6px;padding:20px 22px;
+  border-radius:16px;background:#fff;border:1px solid var(--border);
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.nk-extra-card:hover{border-color:#C9D8F5;box-shadow:var(--sh-md);transform:translateY(-2px)}
+.nk-extra-k{font-weight:650;font-size:14.5px}
+.nk-extra-v{font-size:12.5px;color:var(--sub);line-height:1.5}
+
+/* ---------- 模块视图 ---------- */
+.nk-crumb{
+  display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);
+  padding:28px 0 16px;flex-wrap:wrap;
+}
+.nk-crumb a{color:var(--accent)}
+.nk-crumb i{font-style:normal;color:#C3CEE0}
+.nk-crumb b{color:var(--fg);font-weight:600}
+
+.nk-catbar{
+  display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;
+  scrollbar-width:thin;
+}
+.nk-cat{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  padding:8px 14px;border-radius:10px;border:1px solid var(--border);
+  background:#fff;font-size:13.5px;color:var(--sub);
+  transition:all .16s;
+}
+.nk-cat:hover{border-color:#C9D8F5;color:var(--fg)}
+.nk-cat.on{background:var(--fg);color:#fff;border-color:var(--fg);font-weight:600}
+.nk-cat i{font-style:normal;font-size:11px;opacity:.65;font-variant-numeric:tabular-nums}
+
+.nk-cat-head{display:flex;align-items:baseline;gap:12px;margin:18px 0 16px}
+.nk-cat-head h2{margin:0;font-size:21px;letter-spacing:-.02em}
+.nk-cat-head span{font-size:12.5px;color:var(--sub)}
+
+.nk-toolbar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:0 0 14px;border-bottom:1px solid var(--border);margin-bottom:14px;
+}
+.nk-clusterbar{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.nk-cl{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:6px 11px;border-radius:8px;border:1px solid var(--border);
+  background:#fff;font-size:12.5px;color:var(--sub);transition:all .15s;
+}
+.nk-cl:hover{border-color:#C9D8F5;color:var(--fg)}
+.nk-cl.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.nk-cl i{font-style:normal;font-size:10.5px;opacity:.6;font-variant-numeric:tabular-nums}
+.nk-catq{
+  width:230px;height:34px;padding:0 11px;border-radius:9px;
+  border:1px solid var(--border);background:#fff;outline:none;font-size:13px;flex-shrink:0;
+}
+.nk-catq:focus{border-color:var(--accent);box-shadow:0 0 0 3px #0052FF1A}
+
+.nk-list{display:flex;flex-direction:column;gap:1px;padding-bottom:6px}
+.nk-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto 50px 12px;
+  gap:11px;align-items:center;padding:9px 12px;border-radius:9px;
+  transition:background .13s,box-shadow .13s;
+  animation:rise .3s var(--ease) both;
+}
+.nk-row:hover{background:#fff;box-shadow:var(--sh-sm)}
+.nk-row-t{font-size:13px;line-height:1.45;color:var(--fg);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nk-row:hover .nk-row-t{color:var(--accent)}
+.nk-row-c{
+  font-size:11px;color:var(--sub);background:#F2F5FA;
+  padding:2px 7px;border-radius:5px;white-space:nowrap;
+}
+.nk-row-q{font-size:11.5px;color:#93A0B5;text-align:right;font-variant-numeric:tabular-nums}
+.nk-row-a{color:#CBD5E3;font-size:12px;transition:transform .15s,color .15s}
+.nk-row:hover .nk-row-a{transform:translateX(2px);color:var(--accent)}
+.nk-subbar{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
+.nk-subbar:empty{display:none}
+.nk-sb{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  padding:4px 10px;border-radius:7px;border:1px dashed var(--border);
+  background:transparent;font-size:12px;color:#7A879C;transition:all .15s;
+}
+.nk-sb:hover{border-color:#C9D8F5;color:var(--fg);background:#fff}
+.nk-sb.on{background:#EAF1FF;border:1px solid #B9D0FF;color:var(--accent);font-weight:600}
+.nk-sb i{font-style:normal;font-size:10px;opacity:.6;font-variant-numeric:tabular-nums}
+
+.nk-pager{display:flex;gap:6px;align-items:center;justify-content:center;
+  flex-wrap:wrap;padding:18px 12px 80px}
+.nk-pager:empty{display:none}
+.nk-pager .pg{
+  min-width:32px;height:32px;padding:0 9px;border-radius:8px;
+  border:1px solid var(--border);background:#fff;font-size:12.5px;color:var(--sub);
+  font-variant-numeric:tabular-nums;transition:all .14s;
+}
+.nk-pager .pg:hover{border-color:#C9D8F5;color:var(--fg)}
+.nk-pager .pg.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.nk-pager .pg:disabled{opacity:.35;cursor:default}
+.nk-pager .pg-info{font-size:12px;color:#93A0B5;margin:0 4px}
+
+/* ---------- 材料页 ---------- */
+.nk-matsearch{margin:0 0 14px}
+.nk-matsearch input{
+  width:min(420px,100%);height:38px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--border);background:#fff;outline:none;
+}
+.nk-matsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #0052FF1A}
+.nk-matlist{display:flex;flex-direction:column;gap:6px;padding-bottom:80px}
+.nk-mat{
+  display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:12px 16px;border-radius:11px;background:#fff;border:1px solid var(--border);
+  transition:all .16s;
+}
+.nk-mat:hover{border-color:#C9D8F5;background:#FDFEFF}
+.nk-mat-dot{width:7px;height:7px;border-radius:50%;background:#C9D8F5}
+.nk-mat:hover .nk-mat-dot{background:var(--accent)}
+.nk-mat-t{font-size:13.5px;line-height:1.5;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nk-mat-a{color:#B9C6DA;font-size:13px}
+
+/* ---------- 笔记页 ---------- */
+.nk-note-body{background:#fff}
+.nk-note-wrap{max-width:820px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
+.nk-note-title{
+  font-size:clamp(24px,3.4vw,32px);line-height:1.32;letter-spacing:-.022em;
+  margin:0 0 12px;font-weight:720;
+}
+.nk-note-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.nk-tag{
+  font-size:11.5px;padding:4px 10px;border-radius:7px;
+  background:var(--accent-soft);color:var(--accent);font-weight:600;
+}
+.nk-tag.ghost{background:#F2F5FA;color:var(--sub);font-weight:400}
+.nk-note{padding-bottom:20px}
+.nk-note h1{display:none}
+.nk-note h2.nk-sec{
+  font-size:15px;margin:32px 0 10px;padding:0 0 8px;
+  border-left:0;border-bottom:1px solid var(--border);
+  color:var(--fg);letter-spacing:.01em;
+}
+.nk-note h2.nk-sec::before{content:"";display:inline-block;width:3px;height:13px;
+  background:var(--accent);border-radius:2px;margin-right:9px;vertical-align:-1px}
+.nk-note h3{font-size:14px;color:var(--sub);margin:22px 0 8px;font-weight:600}
+.nk-quote{
+  border-left:3px solid #C9D8F5;background:#F7F9FD;color:#4A5A73;
+  padding:10px 14px;border-radius:0 10px 10px 0;font-size:13.5px;
+}
+.nk-note a.wl{
+  color:var(--accent);text-decoration:none;
+  border-bottom:1px solid #C9D8F5;padding-bottom:.5px;
+  transition:background .14s,border-color .14s;
+}
+.nk-note a.wl:hover{background:#EEF3FF;border-color:var(--accent)}
+.nk-note .wl-broken{color:#9AA6B8;border-bottom:1px dashed #D5DEEA}
+.nk-note table{font-size:13px}
+.nk-note-foot{
+  display:flex;gap:10px;padding:28px 0 72px;border-top:1px solid var(--border);margin-top:10px;
+}
+
+/* 搜索行复用主站样式，补一个无按钮版本 */
+.nk-sr{text-decoration:none;color:inherit}
+.nk-sr:hover{background:#FDFEFF}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:820px){
+  .nav-tabs{margin-left:8px}
+  .nav-tabs a{padding:6px 10px;font-size:12.5px}
+  .nk-mods,.nk-extra{grid-template-columns:1fr}
+  .nk-hero .hero-stats .stat{padding:13px 6px}
+  .nk-hero h1{font-size:clamp(36px,10vw,46px)}
+}
+@media (max-width:620px){
+  .nav{gap:8px;padding:0 12px}
+  .brand-text{display:none}
+  .nav-tabs{margin-left:0;gap:2px}
+  .nav-tabs a{padding:6px 9px;font-size:12px;border-radius:7px}
+  .nav-search{width:auto;flex:1;min-width:0;margin-left:2px}
+  .nav-search input{padding:0 10px 0 30px;font-size:12.5px}
+  .nav-search .ic{left:9px;width:14px;height:14px}
+}
+
+.nk-note li{margin:5px 0;line-height:1.75}
+.nk-note li::before{top:.75em;background:#AFC0D6}
+.nk-note p{margin:0 0 11px}
+.nk-note ol,.nk-note ul{margin:6px 0 16px}
+
+@media (max-width:620px){
+  .nk-catq{width:100%}
+  .nk-row{grid-template-columns:minmax(0,1fr) 40px;gap:8px}
+  .nk-row-c{display:none}
+  .nk-clusterbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+  .nk-clusterbar::-webkit-scrollbar{height:0}
+  .nk-cl{flex-shrink:0}
+  .nk-subbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}
+  .nk-subbar::-webkit-scrollbar{height:0}
+  .nk-sb{flex-shrink:0}
+  .nk-row-a{display:none}
+}
+
+#srView{padding-top:26px}
+#modGrid{scroll-margin-top:20px}

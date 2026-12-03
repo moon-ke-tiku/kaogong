@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行测真题库 · 2025–2026</title>
+<meta name="description" content="公务员录用考试行测历年真题，按模块分类，支持在线预览与下载">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230052FF'/><path d='M28 30h44M28 50h44M28 70h28' stroke='white' stroke-width='9' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#" onclick="goHome(event)">
+    <span class="brand-mark">行</span>
+    <span class="brand-text">行测真题库</span>
+  </a>
+  <nav class="nav-tabs">
+    <a href="index.html" class="on">真题卷库</a>
+    <a href="naoku/index.html">考点脑库</a>
+  </nav>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input id="q" type="search" placeholder="搜索试卷、题干、考点…" autocomplete="off">
+    <kbd>↵</kbd>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="pill"><i></i>完全免费 · 无需注册 · 无需关注</div>
+    <h1>行测真题<em>历年题库</em></h1>
+    <p class="hero-sub">
+      收录 <b id="heroCount">—</b> 份 2025–2026 年真题试卷 · 按六大题型模块归类 · 在线预览与一键下载
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-k" id="stCats">—</span>
+        <span class="stat-v">专题分类</span>
+      </div>
+      <div class="stat">
+        <span class="stat-k" id="stFiles">—</span>
+        <span class="stat-v">真题试卷</span>
+      </div>
+      <div class="stat">
+        <span class="stat-k" id="stSize">—</span>
+        <span class="stat-v">资料总量</span>
+      </div>
+    </div>
+
+    <form class="hero-search" onsubmit="heroSearch(event)">
+      <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="heroQ" type="search" placeholder="搜索试卷、题干、年份，如「2025 广东」" autocomplete="off">
+      <button type="submit" aria-label="搜索">
+        <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="downloadAll(this)">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+        打包下载全部资料
+      </button>
+      <a class="btn btn-ghost" href="#categories">浏览分类 ↓</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="categories">
+    <div class="section-head">
+      <h2>真题分类</h2>
+      <p>点击任意分类查看试卷列表，可在线预览或单独下载</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="search-view" id="searchView">
+    <div class="section-head">
+      <h2 id="srTitle">搜索结果</h2>
+      <p id="srMeta"></p>
+    </div>
+    <div id="srList" class="sr-list"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-src">© 2026 行测真题库 · 内容仅供学习交流</p>
+  </div>
+</footer>
+
+<!-- 分类抽屉 -->
+<div class="drawer-mask" id="drawerMask" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div>
+      <h3 id="drTitle">分类</h3>
+      <span class="drawer-cnt" id="drCnt"></span>
+    </div>
+    <button class="icon-btn" onclick="closeDrawer()" aria-label="关闭">✕</button>
+  </div>
+  <div class="drawer-tools">
+    <input id="drQ" type="search" placeholder="在本分类内筛选…" autocomplete="off">
+  </div>
+  <div class="drawer-body" id="drBody"></div>
+  <div class="drawer-foot">
+    <div class="pager" id="drPager"></div>
+    <button class="btn btn-sm" onclick="downloadCat()">打包本分类</button>
+  </div>
+</aside>
+
+<!-- 预览 -->
+<div class="modal-mask" id="modalMask" onclick="closePreview()"></div>
+<div class="modal" id="modal">
+  <div class="modal-head">
+    <h3 id="mdTitle"></h3>
+    <div class="modal-act">
+      <button class="btn btn-sm btn-primary" id="mdDl">下载原文</button>
+      <button class="icon-btn" onclick="closePreview()" aria-label="关闭">✕</button>
+    </div>
+  </div>
+  <div class="modal-body" id="mdBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/marked.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

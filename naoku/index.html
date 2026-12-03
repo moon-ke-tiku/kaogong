@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考点脑库 · 行测知识网络</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314273F'/><circle cx='50' cy='50' r='13' fill='none' stroke='%230052FF' stroke-width='8'/><circle cx='50' cy='50' r='27' fill='none' stroke='%234D8CFF' stroke-width='4' opacity='.7'/></svg>">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="naoku.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">行</span>
+    <span class="brand-text">行测真题库</span>
+  </a>
+  <nav class="nav-tabs">
+    <a href="../index.html">真题卷库</a>
+    <a href="index.html" class="on">考点脑库</a>
+  </nav>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input id="q" type="search" placeholder="搜考点、题干、解法…" autocomplete="off">
+  </div>
+</header>
+
+<section class="hero nk-hero" id="heroView">
+  <div class="hero-inner">
+    <div class="pill"><i></i>CC BY-NC 4.0 · 可自由演绎 · 署名非商业</div>
+    <h1>考点脑库<em>两万篇标注</em></h1>
+    <p class="hero-sub">
+      每道题一篇深度标注：<b>推理链</b> → <b>最快解法</b> → <b>易错点</b> → <b>母题抽象</b>；
+      真题、考点、材料三层互链，同一个考法横向对比不同省份。
+    </p>
+
+    <div class="hero-stats" id="nkStats">
+      <div class="stat"><b class="stat-k">—</b><span class="stat-v">篇笔记</span></div>
+      <div class="stat"><b class="stat-k">—</b><span class="stat-v">个考点</span></div>
+      <div class="stat"><b class="stat-k">—</b><span class="stat-v">份材料</span></div>
+      <div class="stat"><b class="stat-k">—</b><span class="stat-v">处互链</span></div>
+    </div>
+
+    <form class="hero-search" onsubmit="heroSearch(event)">
+      <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="heroQ" type="search" placeholder="搜索考点、题干、解法，如「削弱论证 因果倒置」" autocomplete="off">
+      <button type="submit" aria-label="搜索">
+        <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#modGrid">进入考点地图 ↓</a>
+      <a class="btn btn-ghost" href="materials.html">材料档案</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- 首页 -->
+  <section id="homeView">
+    <div class="nk-mods" id="modGrid"></div>
+
+    <section class="nk-extra">
+      <a class="nk-extra-card" href="materials.html">
+        <span class="nk-extra-k">材料档案</span>
+        <span class="nk-extra-v">资料分析大材料的结构拆解：口径、单位、阅读陷阱</span>
+      </a>
+      <a class="nk-extra-card" href="note.html?id=__README__" hidden></a>
+      <a class="nk-extra-card" id="guideLink" href="#">
+        <span class="nk-extra-k">使用说明</span>
+        <span class="nk-extra-v">这个库怎么组织、怎么用最省时间</span>
+      </a>
+    </section>
+  </section>
+
+  <!-- 模块视图 -->
+  <section id="modView" hidden>
+    <div class="nk-crumb" id="modCrumb"></div>
+    <div class="nk-catbar" id="catBar"></div>
+    <div class="nk-points" id="pointList"></div>
+  </section>
+
+  <!-- 搜索 -->
+  <section id="srView" hidden>
+    <div class="section-head">
+      <h2 id="srTitle">搜索结果</h2>
+      <p id="srMeta"></p>
+    </div>
+    <div id="srList" class="sr-list"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-src">© 2026 考点脑库 ·
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC 4.0</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/marked.min.js"></script>
+<script src="naoku.js"></script>
+</body>
+</html>
