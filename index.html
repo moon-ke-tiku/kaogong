@@ -68,9 +68,9 @@
     </div>
 
     <p class="visit-line">
-      <span>本站总访问 <b id="busuanzi_site_pv">—</b> 次</span>
+      <span>累计访客 <b id="busuanzi_site_uv">—</b> 人</span>
       <span class="visit-dot"></span>
-      <span>今日访问 <b id="busuanzi_today_pv">—</b> 次</span>
+      <span>今日访客 <b id="busuanzi_today_uv">—</b> 人</span>
     </p>
   </div>
 </section>
@@ -157,8 +157,8 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d) return;
-        put("busuanzi_site_pv", d.busuanzi_site_pv);
-        put("busuanzi_today_pv", d.busuanzi_today_pv);
+        put("busuanzi_site_uv", d.busuanzi_site_uv);
+        put("busuanzi_today_uv", d.busuanzi_today_uv);
       })
       .catch(function () {});
   } catch (e) {}
