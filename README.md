@@ -145,14 +145,14 @@ npx wrangler pages deploy dist --project-name=xingce
 
 ## 部署
 
-已上线：**https://广东奶龙大学.cn/kaogong/**（仓库 `moon-ke/kaogong`，GitHub Pages · main / root）
+已上线：**https://moon-ke-tiku.github.io/kaogong/**（仓库 `moon-ke-tiku/kaogong`，GitHub Pages · main / root）
 
-- 行测真题库：https://广东奶龙大学.cn/kaogong/
-- 考点脑库：https://广东奶龙大学.cn/kaogong/naoku/
+- 行测真题库：https://moon-ke-tiku.github.io/kaogong/
+- 考点脑库：https://moon-ke-tiku.github.io/kaogong/naoku/
 
-> 账号主站 `moon-ke.github.io` 绑了自定义域名，所以 `moon-ke.github.io/kaogong/` 会 301 到上面这个域名。想换回 github.io 域名，需要改主站的 Custom domain。
+> 仓库放在独立组织 `moon-ke-tiku` 下，不跟随个人账号主站的自定义域名，所以是干净的 github.io 地址。
 
-发布目录是 `publish/`（已 init 仓库并完成首次提交、已配置远端 `git@github.com:moon-ke/kaogong.git`），日常更新执行 `./发布.sh`：它会把 `dist/` 同步到 `publish/`、提交并推送，推送后 GitHub 自动重新部署（约 2–5 分钟）。
+发布目录是 `publish/`（已 init 仓库并完成首次提交、已配置远端 `git@github.com:moon-ke-tiku/kaogong.git`），日常更新执行 `./发布.sh`：它会把 `dist/` 同步到 `publish/`、提交并推送，推送后 GitHub 自动重新部署（约 2–5 分钟）。
 
 构建完两个板块，`dist/` 共 **49,717 个文件 / 427 MB**（其中脑库 44,232 个文件）。
 
