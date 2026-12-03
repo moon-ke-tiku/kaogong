@@ -153,9 +153,13 @@ async function renderList() {
 function goto(p) { S.curPage = p; renderList(); }
 
 /* ============ 预览 ============ */
-async function preview(cat, name) {
+function preview(cat, name) {
+  Gate.need(() => doPreview(cat, name));
+}
+
+async function doPreview(cat, name) {
   const d = S.files.get(cat);
-  const isImg = d && d.is_img;
+  const isImg = (d && d.is_img) || cat.startsWith("90");
   $("#mdTitle").textContent = name.replace(/\.md$/, "");
   $("#mdBody").innerHTML = '<div class="empty"><span class="spin"></span></div>';
   $("#mdDl").onclick = () => downloadFile(cat, name, isImg);
@@ -204,39 +208,45 @@ function closePreview() {
 
 /* ============ 下载 ============ */
 function downloadFile(cat, name, isImg) {
-  const url = isImg
-    ? `uploads/图片/${enc(name)}`
-    : `tiku/${enc(cat)}/${enc(name)}`;
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name.split("/").pop();
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  toast("开始下载：" + name.split("/").pop());
+  Gate.need(() => {
+    const url = isImg
+      ? `uploads/图片/${enc(name)}`
+      : `tiku/${enc(cat)}/${enc(name)}`;
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name.split("/").pop();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("开始下载：" + name.split("/").pop());
+  });
 }
 
 function downloadCat() {
   if (!S.curCat) return;
-  toast("正在准备压缩包…");
-  const a = document.createElement("a");
-  a.href = `zip/${enc(S.curCat)}.zip`;
-  a.download = "";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  Gate.need(() => {
+    toast("正在准备压缩包…");
+    const a = document.createElement("a");
+    a.href = `zip/${enc(S.curCat)}.zip`;
+    a.download = "";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
 }
 
 function downloadAll(btn) {
-  btn.disabled = true;
-  toast("正在打包全部资料，请稍候…");
-  const a = document.createElement("a");
-  a.href = "zip/全部资料.zip";
-  a.download = "";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => { btn.disabled = false; }, 4000);
+  Gate.need(() => {
+    btn.disabled = true;
+    toast("正在打包全部资料，请稍候…");
+    const a = document.createElement("a");
+    a.href = "zip/全部资料.zip";
+    a.download = "";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { btn.disabled = false; }, 4000);
+  });
 }
 
 /* ============ 搜索 ============ */

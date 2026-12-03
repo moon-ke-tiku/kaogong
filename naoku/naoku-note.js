@@ -5,7 +5,15 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 const id = new URLSearchParams(location.search).get("id");
 
-async function boot() {
+function boot() {
+  if (window.Gate && !Gate.unlocked()) {
+    Gate.need(render);
+    return;
+  }
+  render();
+}
+
+async function render() {
   if (!id) {
     $("#title").textContent = "缺少笔记编号";
     $("#body").innerHTML = '<div class="empty">请从脑库首页或搜索结果进入</div>';
