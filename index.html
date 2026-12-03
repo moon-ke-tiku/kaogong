@@ -66,6 +66,12 @@
       </button>
       <a class="btn btn-ghost" href="#categories">浏览分类 ↓</a>
     </div>
+
+    <p class="visit-line">
+      <span>本站总访问 <b id="busuanzi_site_pv">—</b> 次</span>
+      <span class="visit-dot"></span>
+      <span>今日访问 <b id="busuanzi_today_pv">—</b> 次</span>
+    </p>
   </div>
 </section>
 
@@ -131,5 +137,32 @@
 <script src="assets/marked.min.js"></script>
 <script src="assets/gate.js"></script>
 <script src="assets/app.js"></script>
+<script>
+/* 访问量：不蒜子（按站点域名累计），失败时保留占位符 — */
+(function () {
+  function put(id, v) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) return;
+    el.textContent = n.toLocaleString("zh-CN");
+  }
+  try {
+    fetch("https://cdn.busuanzi.cc/api.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: location.href, referrer: document.referrer }),
+      keepalive: true
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d) return;
+        put("busuanzi_site_pv", d.busuanzi_site_pv);
+        put("busuanzi_today_pv", d.busuanzi_today_pv);
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
